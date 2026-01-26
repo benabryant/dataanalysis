@@ -6,12 +6,14 @@ def gaussian_vector(d : int):
     """
     return np.random.normal(0, 1, size=d)
 
-
 def generate_y(theta_star, X):
+    return X @ theta_star
+
+def generate_y_noisy(theta_star, X):
     """
     Returns a noisy y label vector for the matrix X given true coefficient vector theta_star
     """
-    return np.array([np.dot(theta_star, x) + np.random.normal(0, 0.3) for x in X])
+    return X @ theta_star + np.random.normal(0, 0.3, size=X.shape[0])
 
 def generate_X(n: int, d: int):
     """
@@ -24,7 +26,7 @@ def generate_X(n: int, d: int):
 def generate_data(n, d):
     theta_star = gaussian_vector(d)
     X = generate_X(n, d)
-    y = generate_y(theta_star, X)
+    y = generate_y_noisy(theta_star, X)
 
     return X, y, theta_star
 
