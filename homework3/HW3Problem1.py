@@ -98,7 +98,7 @@ best_a=None
 best_l=1e18
 for a in steps:
     th,ls = sgd(Xtr,ytr,a,20000)
-    fin = loss(Xtr,ytr,th)
+    fin = loss(Xtr,ytr,th) # TODO: should this be Xtr, ytr or Xte, yte?
     plt.plot(range(0,20000,100),ls,label=str(a))
     print("alpha: ",a,", final: ",fin)
     if fin<best_l:
@@ -114,7 +114,7 @@ def var_sgd(X,y,iters):
     th=np.zeros(X.shape[1])
     n=X.shape[0]
     for t in range(iters):
-        a=0.01/(1+t/5000)
+        a=0.01/(1+t/5000) # 0.01/(1 + 0/5000)
         i=np.random.randint(n)
         th = th - a*(2*X[i]*(X[i]@th-y[i]))
     return th
@@ -167,8 +167,24 @@ plt.close()
 for l in lams:
     print(l,np.mean(tr[l]),np.mean(te[l]))
 
-
 # TODO: average over 10 trials
+print("\nsgd")
+steps=[0.00005,0.0005,0.005]
+test_losses = {step:[] for step in steps}
+training_losses = {step:[] for step in steps}
+for _ in range(3):
+    Xtr,ytr,Xte,yte,th_star = make_data(d2,n2)
+    for a in steps:
+        th,ls = sgd(Xtr,ytr,a,1000000)
+        fin = norm_loss(Xte,yte,th)
+        test_losses[a].append(fin)
+        training_losses[a].append(norm_loss(Xtr, ytr, th))
+
+for a in steps:
+    print("SGD training loss for step = " + str(a) + ": " + str(np.mean(training_losses[a])))
+    print("SGD test loss for step = " + str(a) + ": " + str(np.mean(test_losses[a])))
+
+
 print("\nsgd high d")
 alphas=[5e-5,5e-4]
 for a in alphas:
