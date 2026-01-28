@@ -7,6 +7,9 @@ def gaussian_vector(d : int):
     return np.random.normal(0, 1, size=d)
 
 def generate_y(theta_star, X):
+    """
+    returns X @ theta_star
+    """
     return X @ theta_star
 
 def generate_y_noisy(theta_star, X):
@@ -46,7 +49,7 @@ def norm_loss(X, y, theta):
     """
     Returns normalized loss
     """
-    return loss(X, y, theta) / np.linalg.norm(y)**2
+    return np.linalg.norm(X @ theta - y) / np.linalg.norm(y)
 
 def test_err(X, theta_hat, theta_star):
     """
@@ -56,9 +59,9 @@ def test_err(X, theta_hat, theta_star):
 
 def compare_theta(theta_hat, theta_star, to_compare=5):
     """
-    Returns the difference between the first <to_compare> elements and the norm over the entire difference
+    Returns the absolute value of the difference between the first <to_compare> elements and the norm over the entire difference
     """
-    dif = theta_hat[:to_compare] - theta_star[:to_compare]
+    dif = abs(theta_hat[:to_compare] - theta_star[:to_compare])
     norm = np.linalg.norm(theta_hat - theta_star)
     return dif, norm
 
@@ -102,4 +105,11 @@ def sgd(X, y, alpha_func, iterations, initial_theta=None, loss_func=loss):
         gradient = 2 * X[i] * (X[i] @ theta - y[i])
         theta = theta - alpha_func(t) * gradient
     return theta, losses
+
+def ridge(X, y, lam):
+    """
+    Returns ridge loss
+    """
+    d = X.shape[1]
+    return np.linalg.inv(X.T @ X + lam * np.eye(d)) @ X.T @ y
 

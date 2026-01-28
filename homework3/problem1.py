@@ -100,6 +100,7 @@ def part_f(n, d, steps):
     
     plt.xlabel('Iteration', fontsize=12)
     plt.ylabel('Training Loss', fontsize=12)
+    plt.yscale('log')
     plt.title('Stochastic Gradient Descent with Different Step Sizes', fontsize=13, fontweight='bold')
     plt.legend(fontsize=10)
     plt.grid(True, alpha=0.3)
@@ -150,6 +151,7 @@ def part_h(n, d):
     plt.plot(range(0, 20000, 100), ls_const, label='Constant (α=0.0005)', linewidth=2, alpha=0.7)
     plt.xlabel('Iteration', fontsize=12)
     plt.ylabel('Training Loss', fontsize=12)
+    plt.yscale('log')
     plt.title('SGD: Variable vs Constant Step Size', fontsize=13, fontweight='bold')
     plt.legend(fontsize=10)
     plt.grid(True, alpha=0.3)
