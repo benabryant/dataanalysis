@@ -53,7 +53,7 @@ def partB(n, d, m, iters, lambdas):
     plt.title('Ridge Regression')
     plt.legend()
     plt.grid(True)
-    plt.savefig("homework3/ridge_errors.png")
+    plt.savefig("ridge_errors.png")
     plt.close()
     for lam in lambdas:
         print(lam, ": ", np.mean(norms[lam]))
