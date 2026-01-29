@@ -36,9 +36,6 @@ def gd_ridge(X, y):
 
 # Will try each strategy on the same 10 datasets and average result
 strategies = [("zero", zero), ("rand", rand), ("ridge", ridge), ("gd", gd), ("sgd", sgd), ("gd start /w ridge", gd_ridge), ("sgd /w ridge", sgd_ridge)]
-print("Best Method:")
-best_name = min(error.keys(), key=lambda k: np.mean(error[k]))
-print(f"{best_name}: {np.mean(error[best_name]):.6f}")
 
 error = {pair[0]:[] for pair in strategies}
 
@@ -49,6 +46,17 @@ for _ in range(10):
     for name, func in strategies:
         theta_hat = func(X, y)
         error[name].append(utils.norm_loss(X_test, y_test, theta_hat))
+
+        results = []
+for name, _ in strategies:
+    mean_err = np.mean(error[name])
+    std_err = np.std(error[name])
+    results.append((name, mean_err, std_err))
+    print(f"{name:<25} Mean: {mean_err:.6f}  Std: {std_err:.6f}")
+
+best_name = min(results, key=lambda x: x[1])
+print(f"best method: {best_name[0]}")
+print(f"test error: {best_name[1]:.6f} ± {best_name[2]:.6f}")
 
 for name, _ in strategies:
     print(name)
