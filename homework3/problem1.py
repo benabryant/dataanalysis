@@ -146,7 +146,7 @@ def part_h(n, d):
     print("variable step size final loss: ", utils.loss(X, y, th))
     
     plt.figure(figsize=(10, 6))
-    plt.plot(range(0, 20000, 100), ls_var, label='Variable (α_t=0.01/(1+t/5000))', linewidth=2)
+    plt.plot(range(0, 20000, 100), ls_var, label='Variable (α_t=0.01/(1+t/50))', linewidth=2)
     th_const, ls_const = utils.sgd(X, y, lambda x: 0.0005, 20000)
     plt.plot(range(0, 20000, 100), ls_const, label='Constant (α=0.0005)', linewidth=2, alpha=0.7)
     plt.xlabel('Iteration', fontsize=12)
