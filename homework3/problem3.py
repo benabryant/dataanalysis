@@ -1,6 +1,8 @@
 import numpy as np
 import utils
 
+np.random.seed(42) 
+
 d = 300
 n = 200
 m = 2000
@@ -47,7 +49,7 @@ for _ in range(10):
         theta_hat = func(X, y)
         error[name].append(utils.norm_loss(X_test, y_test, theta_hat))
 
-        results = []
+results = []
 for name, _ in strategies:
     mean_err = np.mean(error[name])
     std_err = np.std(error[name])
