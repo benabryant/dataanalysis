@@ -54,7 +54,7 @@ for name, _ in strategies:
     mean_err = np.mean(error[name])
     std_err = np.std(error[name])
     results.append((name, mean_err, std_err))
-    print(f"{name:<25} Mean: {mean_err:.6f}  Std: {std_err:.6f}")
+    print(f"{name:<25} mean: {mean_err:.6f}  std: {std_err:.6f}")
 
 best_name = min(results, key=lambda x: x[1])
 print(f"best method: {best_name[0]}")
