@@ -36,6 +36,9 @@ def gd_ridge(X, y):
 
 # Will try each strategy on the same 10 datasets and average result
 strategies = [("zero", zero), ("rand", rand), ("ridge", ridge), ("gd", gd), ("sgd", sgd), ("gd start /w ridge", gd_ridge), ("sgd /w ridge", sgd_ridge)]
+print("Best Method:")
+best_name = min(error.keys(), key=lambda k: np.mean(error[k]))
+print(f"{best_name}: {np.mean(error[best_name]):.6f}")
 
 error = {pair[0]:[] for pair in strategies}
 
