@@ -137,7 +137,7 @@ def part_h(n, d):
         for t in range(iters):
             if t % 100 == 0:
                 ls.append(utils.loss(X, y, th))
-            a = 0.01 / (1 + t / 5000)
+            a = 0.01 / (1 + t / 50)
             i = np.random.randint(n)
             th = th - a * (2 * X[i] * (X[i] @ th - y[i]))
         return th, ls
@@ -167,7 +167,7 @@ n = 2000
 
 X, y, th_hat, th_star = part_a(n, d)
 
-part_b(n, d, [2000])
+part_b(n, d, [5, 20, 50, 100, 1000, 2000, 4000])
 part_c(n, d, 5, 1000)
 
 part_d(n, d, [7e-5, 3.5e-4, 7e-4])
