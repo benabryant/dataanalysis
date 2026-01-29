@@ -57,7 +57,3 @@ for name, _ in strategies:
 best_name = min(results, key=lambda x: x[1])
 print(f"best method: {best_name[0]}")
 print(f"test error: {best_name[1]:.6f} ± {best_name[2]:.6f}")
-
-for name, _ in strategies:
-    print(name)
-    print(np.mean(error[name]))
