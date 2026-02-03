@@ -53,7 +53,7 @@ def partB(n, d, m, iters, lambdas):
     plt.title('Ridge Regression')
     plt.legend()
     plt.grid(True)
-    plt.savefig("homework3/ridge_errors.png")
+    plt.savefig("ridge_errors.png")
     plt.close()
     for lam in lambdas:
         print(lam, ": ", np.mean(norms[lam]))
@@ -141,7 +141,7 @@ def partE(n, d, trials, iters : int, steps : list[float]):
     plt.title(f'Training Error vs Iterations')
     plt.grid(True)
     plt.legend()
-    plt.savefig(f"homework3/train_error.png")
+    plt.savefig(f"train_error.png")
     plt.close()
 
     plt.figure()
@@ -152,7 +152,7 @@ def partE(n, d, trials, iters : int, steps : list[float]):
     plt.title('Testing Error vs Iterations')
     plt.grid(True)
     plt.legend()
-    plt.savefig(f"homework3/test_error.png")
+    plt.savefig(f"test_error.png")
     plt.close()
 
     plt.figure()
@@ -164,7 +164,7 @@ def partE(n, d, trials, iters : int, steps : list[float]):
     plt.title(r"$\theta$'s $\ell_2$ Norm vs Iterations")
     plt.grid(True)
     plt.legend()
-    plt.savefig(f"homework3/norm.png")
+    plt.savefig(f"norm.png")
     plt.close()
 
     print()
