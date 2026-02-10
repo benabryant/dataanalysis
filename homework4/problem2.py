@@ -81,5 +81,5 @@ def partB():
     plt.close()
 
 
-#partA()
+partA()
 partB()
