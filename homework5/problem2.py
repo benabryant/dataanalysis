@@ -108,7 +108,7 @@ tree = spat.KDTree(U_normalized)
 print("Tree constructed")
 
 f = open("analogy_task.txt")
-top_k = [1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024]
+top_k = [1, 2, 4, 8, 16, 32, 64]
 accuracy = [0 for _ in top_k]
 total = 0
 for line in f:
@@ -131,9 +131,16 @@ for line in f:
     for i, k in enumerate(top_k):
         if pilot_idx < k:
             accuracy[i] += 1
-        
 
+accuracy = [accuracy[i]/total for i in range(len(top_k))]
+plt.plot(top_k, accuracy, 'b-', linewidth=2)
+plt.xlabel('k closest words')
+plt.ylabel('Accuracy')
+plt.title('Analogy Accuracy')
+plt.grid(True)
+plt.savefig('analogy.png')
+plt.close()
 
 print(f"total: {total}")
 for i, k in enumerate(top_k):
-    print(f"Accuracy within top {k}: {accuracy[i]/total}")
+    print(f"Accuracy within top {k}: {accuracy[i]}")
