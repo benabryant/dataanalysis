@@ -1,5 +1,6 @@
 import numpy as np
 import matplotlib.pyplot as plt
+import scipy.spatial as spat
 from scipy.sparse.linalg import svds
 import gzip
 
@@ -101,3 +102,38 @@ plt.close()
 for word, proj in zip(words_d, projections_d):
     print(f"{word}: {proj:.4f}")
 print()
+
+print("part e")
+tree = spat.KDTree(U_normalized)
+print("Tree constructed")
+
+f = open("analogy_task.txt")
+top_k = [1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024]
+accuracy = [0 for _ in top_k]
+total = 0
+for line in f:
+    total += 1
+    #boat is to plane as captain is to
+    boat, plane, captain, pilot = line.split()
+    boat_idx = dictionary.index(boat)
+    plane_idx = dictionary.index(plane)
+    captain_idx = dictionary.index(captain)
+
+    #wplane − wboat + wcaptain
+    w = U_normalized[plane_idx] - U_normalized[boat_idx] + U_normalized[captain_idx]
+
+    _, indices = tree.query(w, max(top_k))
+    top_words = [dictionary[i] for i in indices]
+    if pilot not in top_words:
+        print(boat, plane, captain, pilot)
+        continue
+    pilot_idx = top_words.index(pilot)
+    for i, k in enumerate(top_k):
+        if pilot_idx < k:
+            accuracy[i] += 1
+        
+
+
+print(f"total: {total}")
+for i, k in enumerate(top_k):
+    print(f"Accuracy within top {k}: {accuracy[i]/total}")
