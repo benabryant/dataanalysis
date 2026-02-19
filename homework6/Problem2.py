@@ -33,19 +33,24 @@ eigvals, eigvecs = np.linalg.eigh(L_norm)
 
 def cond(S):
     S = set(S)
-    A = set(range(n)) - S
-    cut = sum(adjacency[i, j] for i in S for j in A)
+    V = set(range(n)) - S
+    cut = sum(adjacency[i, j] for i in S for j in V)
     vol_S = sum(degrees[i] for i in S)
-    vol_A = sum(degrees[i] for i in A)
-    return cut / min(vol_S, vol_A)
+    vol_V = sum(degrees[i] for i in V)
+    # for analysis
+    """if (vol_S < vol_V):
+        print("min is S")
+    else:
+        print("min is V")"""
+    return cut / min(vol_S, vol_V)
 
 def sweep_cut(eigvec, min_size=200, max_cond=0.1):
     order = np.argsort(eigvec)
-    
+    max_S = None
     S = order[:min_size]
     c = cond(S)
-    if c <= max_cond:
-        return (S, c)
+    if c < max_cond:
+        return (S.copy(), c)
 
 x = 0
 for i, val in enumerate(eigvals):
@@ -60,5 +65,4 @@ for i, val in enumerate(eigvals):
 
 
 print("\nPart d")
-for i in range(5):
-    print(cond(rand.sample(range(n), 200)))
+print([round(float(cond(rand.sample(range(n), 200))), 4) for _ in range(5)])
