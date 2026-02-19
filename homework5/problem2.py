@@ -122,13 +122,16 @@ for line in f:
     #wplane − wboat + wcaptain
     w = U_normalized[plane_idx] - U_normalized[boat_idx] + U_normalized[captain_idx]
 
-    _, indices = tree.query(w, max(top_k))
+    _, indices = tree.query(w, max(top_k) + 3)
     top_words = [dictionary[i] for i in indices]
     if pilot not in top_words:
         print(boat, plane, captain, pilot)
         continue
+    top_words.remove(boat)
+    top_words.remove(plane)
+    top_words.remove(captain)
     pilot_idx = top_words.index(pilot)
-    for i, k in enumerate(top_k):
+    for i, k in enumerate(top_k): 
         if pilot_idx < k:
             accuracy[i] += 1
 

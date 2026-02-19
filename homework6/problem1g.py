@@ -107,7 +107,7 @@ for u, v in zip(row_indices, col_indices):
 
 plt.xlabel("Second Smallest Eigenvector")
 plt.ylabel("Third Smallest Eigenvector")
-plt.title("Spectral Embedding of Reduced 100x100 Grid Graph")
+plt.title("Spectral Embedding of 100x100 Grid Graph with Missing Vertices")
 plt.axis("equal")
 plt.tight_layout()
 plt.savefig("partg_reduced")

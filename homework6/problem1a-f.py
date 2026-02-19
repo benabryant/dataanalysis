@@ -43,11 +43,10 @@ def line_plus_point_laplacian(n):
     for i in range(n-2):
         A[i, i+1] = 1
         A[i+1, i] = 1
-    # extra point (node n-1) connected to both endpoints of the line
-    A[n-1, 0] = 1
-    A[0, n-1] = 1
-    A[n-1, n-2] = 1
-    A[n-2, n-1] = 1
+    # extra point (node n-1) connected to all points of the line
+    for i in range(n-1):
+        A[n-1, i] = 1
+        A[i, n-1] = 1
     D = np.diag(A.sum(axis=1))
     return D - A, A
 
