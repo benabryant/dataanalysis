@@ -1,7 +1,7 @@
 import numpy as np
 import scipy
 import matplotlib.pyplot as plt
-import time
+from cvxpy import Variable, Minimize, Problem, multiply, tv
 
 tree = []
 n = 0
@@ -27,8 +27,13 @@ x = np.ndarray.flatten(M)
 
 def approx(A, r, b):
     b_r = b[:r]
-    opt = scipy.optimize.linprog(np.ones(1200), A_eq=A[:r], b_eq=b_r, bounds=(0, 1))
-    return opt["x"]
+
+    x = Variable(1200)
+    obj = Minimize(tv(x))
+    constraints = [A[:r] @ x == b_r, x >= 0, x <= 1]
+    prob = Problem(obj, constraints)
+    prob.solve()
+    return x.value
 
 def get_r(A):
     l = 0
@@ -67,7 +72,6 @@ def partBCD():
 
 def partEF():
     print("part e:")
-    start = time.time()
     average = 0
     for idx in range(5):
         A = np.zeros((1200, 1200))
@@ -76,7 +80,7 @@ def partEF():
         A[(u >= 0.25) & (u < 0.5)] = 1.0
         average += get_r(A)
         print("iteration:", idx)
-    print("r(0.5) =", average)
+    print("r(0.5) =", average/5)
 
     print("part f")
     ps = [0.2,0.4,0.6,0.8,1.0]
@@ -100,7 +104,6 @@ def partEF():
     plt.tight_layout()
     plt.savefig(f"r_p.png", dpi=150, bbox_inches='tight')
     plt.close()
-    print("seconds:", time.time() - start)
 
-#partBCD()
+partBCD()
 partEF()
