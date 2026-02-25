@@ -45,6 +45,7 @@ def get_r(A):
 def partBCD():
     A = np.random.normal(size=(1200, 1200))
     print("part b:")
+    b = A @ x
     ap = approx(A, 700, A @ x)
     print("Approximation exact:", np.allclose(x, ap))
 
@@ -54,7 +55,7 @@ def partBCD():
 
     print("part d:")
     plt.figure()
-    plt.plot(range(r_st - 10, r_st + 3), [abs(np.linalg.norm(x - approx(A, r))) for r in range(r_st - 10, r_st + 3)], linewidth=2, marker='o')
+    plt.plot(range(r_st - 10, r_st + 3), [abs(np.linalg.norm(x - approx(A, r, b))) for r in range(r_st - 10, r_st + 3)], linewidth=2, marker='o')
 
     plt.xlabel('r value', fontsize=12)
     plt.ylabel(r'$||x - x_r||_1$', fontsize=12)
