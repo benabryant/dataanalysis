@@ -1,7 +1,7 @@
 import numpy as np
 import scipy
 import matplotlib.pyplot as plt
-import random
+import time
 
 tree = []
 n = 0
@@ -25,18 +25,18 @@ print("k/n: ", k / n)
 M = np.array(tree)
 x = np.ndarray.flatten(M)
 
-def approx(A, r):
-    b = A[:r] @ x
-    opt = scipy.optimize.linprog(np.ones(1200), A_eq=A[:r], b_eq=b, bounds=(0, 1))
+def approx(A, r, b):
+    b_r = b[:r]
+    opt = scipy.optimize.linprog(np.ones(1200), A_eq=A[:r], b_eq=b_r, bounds=(0, 1))
     return opt["x"]
 
 def get_r(A):
     l = 0
     r = 1200
-
+    b = A @ x
     while l < r - 1:
         r_st = l + (r - l) // 2
-        x_r = approx(A, r_st)
+        x_r = approx(A, r_st, b)
         if abs(np.linalg.norm(x - x_r)) <  0.001:
             r = r_st
         else:
@@ -45,7 +45,7 @@ def get_r(A):
 def partBCD():
     A = np.random.normal(size=(1200, 1200))
     print("part b:")
-    ap = approx(A, 700)
+    ap = approx(A, 700, A @ x)
     print("Approximation exact:", np.allclose(x, ap))
 
     print("part c:")
@@ -66,7 +66,19 @@ def partBCD():
 
 def partEF():
     print("part e:")
-    ps = [0.2,0.4,0.5,0.6,0.8,1.0]
+    start = time.time()
+    average = 0
+    for idx in range(5):
+        A = np.zeros((1200, 1200))
+        u = np.random.random((1200, 1200))
+        A[u < 0.25] = -1.0
+        A[(u >= 0.25) & (u < 0.5)] = 1.0
+        average += get_r(A)
+        print("iteration:", idx)
+    print("r(0.5) =", average)
+
+    print("part f")
+    ps = [0.2,0.4,0.6,0.8,1.0]
     avg = [0 for _ in ps]
     for idx in range(5):
         for i, p in enumerate(ps):
@@ -75,12 +87,8 @@ def partEF():
             A[u < p/2] = -1.0
             A[(u >= p/2) & (u < p)] = 1.0
             avg[i] += get_r(A)
+            print("iteration:", idx, "p:", p)
     avg = [a / 5 for a in avg]
-    print("r(0.5) =", avg[2])
-    avg.remove(avg[2])
-    ps.remove(ps[2])
-
-    print("part f")
     plt.figure()
     plt.plot(ps, avg, linewidth=2, marker='o')
 
@@ -91,6 +99,7 @@ def partEF():
     plt.tight_layout()
     plt.savefig(f"r_p.png", dpi=150, bbox_inches='tight')
     plt.close()
+    print("seconds:", time.time() - start)
 
 #partBCD()
 partEF()
