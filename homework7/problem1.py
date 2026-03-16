@@ -79,21 +79,19 @@ def partEF():
         A[u < 0.25] = -1.0
         A[(u >= 0.25) & (u < 0.5)] = 1.0
         average += get_r(A)
-        print("iteration:", idx)
     print("r(0.5) =", average/5)
-
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              
     print("part f")
     ps = [0.2,0.4,0.6,0.8,1.0]
     avg = [0 for _ in ps]
-    for idx in range(5):
+    for idx in range(10):
         for i, p in enumerate(ps):
             A = np.zeros((1200, 1200))
             u = np.random.random((1200, 1200))
             A[u < p/2] = -1.0
             A[(u >= p/2) & (u < p)] = 1.0
             avg[i] += get_r(A)
-            print("iteration:", idx, "p:", p)
-    avg = [a / 5 for a in avg]
+    avg = [a / 10 for a in avg]
     plt.figure()
     plt.plot(ps, avg, linewidth=2, marker='o')
 

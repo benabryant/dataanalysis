@@ -75,7 +75,7 @@ plt.tight_layout()
 plt.savefig("partg_full")
 plt.close()
 
-num_removed_vertices = 100
+num_removed_vertices = 4000
 rng = np.random.default_rng(seed=0)
 
 removed_vertices = rng.choice(N, size=num_removed_vertices, replace=False)
